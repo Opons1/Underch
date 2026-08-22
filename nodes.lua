@@ -136,8 +136,11 @@ core.register_node("underch:lava_crack", {
 	light_source = 12,
 	sounds = default.node_sound_stone_defaults(),
 	after_dig_node = function(pos, oldnode, oldmetadata, digger)
-		core.place_node(pos, {name="default:lava_source"}, digger)
-		underch.jit.dig_shadow(pos, oldnode, oldmetadata, digger)
+		if digger then
+			core.place_node(pos, {name="default:lava_source"}, digger)
+		else 
+			core.set_node(pos, {name = "default:lava_source"})
+		end
 	end,
 })
 
