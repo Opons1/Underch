@@ -100,8 +100,7 @@ minetest.register_craft({
 minetest.register_node("underch:clay", {
 	description = "Brown Clay",
 	tiles = {"underch_clay.png"},
-	groups = {crumbly = 3, jit_shadow = 1},
-	after_dig_node = underch.jit.dig_shadow,
+	groups = {crumbly = 3},
 	drop = 'underch:clay_lump 4',
 	sounds = default.node_sound_dirt_defaults(),
 })

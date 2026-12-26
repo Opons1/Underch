@@ -25,9 +25,7 @@ underch.have_terumet      = core.get_modpath("terumet") ~= nil
 underch.have_moreores     = core.get_modpath("moreores") ~= nil
 underch.have_technic_ores = core.get_modpath("technic_worldgen") ~= nil
 
-underch.jit = {}
-function underch.jit.dig_shadow(pos, oldnode, oldmetadata, digger)
-end
+
 dofile(underch.modpath .. "/dynamic.lua")
 dofile(underch.modpath .. "/functions.lua")
 dofile(underch.modpath .. "/ores.lua")
@@ -37,7 +35,8 @@ dofile(underch.modpath .. "/stone.lua")
 dofile(underch.modpath .. "/gems.lua")
 dofile(underch.modpath .. "/slime.lua")
 dofile(underch.modpath .. "/mushrooms.lua")
-dofile(underch.modpath .. "/worldgen.lua")
+--dofile(underch.modpath .. "/worldgen.lua")
+core.register_mapgen_script(underch.modpath .. "/worldgen/init.lua")
 
 if underch.have_stairs or underch.have_stairsredo or underch.have_moreblocks then
 	dofile(underch.modpath .. "/moreblocks.lua")

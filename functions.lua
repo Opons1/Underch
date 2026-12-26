@@ -2,15 +2,15 @@ underch.functions = {}
 
 function underch.functions.make_permanent_fire(pos, igniter)
 	local flame_pos = {x = pos.x, y = pos.y + 1, z = pos.z}
-	if minetest.get_node(flame_pos).name == "air" then
-		minetest.set_node(flame_pos, {name = "fire:permanent_flame"})
+	if core.get_node(flame_pos).name == "air" then
+		core.set_node(flame_pos, {name = "fire:permanent_flame"})
 	end
 end
 
 function underch.functions.remove_permanent_fire(pos, oldnode)
 	pos.y = pos.y + 1
-	if minetest.get_node(pos).name == "fire:permanent_flame" then
-		minetest.remove_node(pos)
+	if core.get_node(pos).name == "fire:permanent_flame" then
+		core.remove_node(pos)
 	end
 end
 
@@ -96,7 +96,7 @@ function underch.functions.on_wall_f(x, y, z, vi, area, data, p2data, def_wall, 
 	if data[vi] ~= def1 or math.random() > chance then
 		return
 	end
-	
+
 	local dirs = {}
 	local dirs_c = 0
 
@@ -142,7 +142,7 @@ function underch.functions.on_wall_w(x, y, z, vi, area, data, p2data, def_wall, 
 	if data[vi] ~= def1 or math.random() > chance then
 		return
 	end
-	
+
 	local dirs = {}
 	local dirs_c = 0
 
@@ -214,13 +214,20 @@ function underch.functions.is_crust(x, y, z, vi, area, data, stone)
 	if (dai ~= underch.c_crust and dai ~= underch.c_bulk and dai ~= stone) then
 		return true
 	end
-	
+
 	return false
 end
 
 function underch.functions.register_stairs(id_, groups_, texture_, name_, sounds_)
 	if underch.have_stairsredo then
-		stairs.register_all(id_, "underch:" .. id_, groups_, texture_, name_, sounds_, true)
+		stairs.register_all("underch_" .. id_, "underch:" .. id_, groups_, texture_, name_, sounds_, true)
+		core.register_alias("stairs:stair_" .. id_, "stairs:stair_underch_" .. id_)
+		core.register_alias("stairs:stair_inner_" .. id_, "stairs:stair_inner_underch_" .. id_)
+		core.register_alias("stairs:stair_outer_" .. id_, "stairs:stair_outer_underch_" .. id_)
+		core.register_alias("stairs:slab_" .. id_, "stairs:slab_underch_" .. id_)
+		core.register_alias("stairs:slope_" .. id_, "stairs:slope_underch_" .. id_)
+		core.register_alias("stairs:slope_outer_" .. id_, "stairs:slope_outer_underch_" .. id_)
+		core.register_alias("stairs:slope_inner_" .. id_, "stairs:slope_inner_underch_" .. id_)
 	elseif underch.have_moreblocks then
 		stairsplus:register_all("underch", id_, "underch:" .. id_, {
 			description = name_,
